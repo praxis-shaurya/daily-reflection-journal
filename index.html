@@ -25,6 +25,14 @@
           <p class="welcome-copy">One good question. A few honest words. That's enough.</p>
         </section>
 
+        <div class="demo-banner" id="demo-banner" hidden>
+          <div>
+            <strong>Sample week</strong>
+            <span>Fictional reflections, held in memory only. They won’t be saved to your browser.</span>
+          </div>
+          <button class="text-button" id="exit-demo" type="button">Exit sample</button>
+        </div>
+
         <div class="workspace">
           <section class="reflection-card" aria-labelledby="question">
             <div class="card-topline">
@@ -34,6 +42,25 @@
             <h2 id="question"></h2>
             <label class="sr-only" for="answer">Your reflection</label>
             <textarea id="answer" placeholder="Take your time. This is just for you..." maxlength="5000"></textarea>
+            <section class="follow-up" id="follow-up-card" aria-live="polite" hidden>
+              <p class="section-label">A GENTLE FOLLOW-UP</p>
+              <p class="follow-up-question" id="follow-up-question"></p>
+              <p class="follow-up-disclosure">Chosen in this browser from words in your draft; no AI request is sent.</p>
+              <button class="text-button" id="add-follow-up" type="button">Explore this thought <span aria-hidden="true">→</span></button>
+            </section>
+            <div class="voice-area">
+              <button class="voice-button" id="voice-button" type="button">
+                <span aria-hidden="true">◉</span> Dictate instead
+              </button>
+              <p class="voice-disclosure">Optional voice input uses your browser's speech service, which may process audio off-device. It is never sent to Stillpoint.</p>
+              <div class="voice-consent" id="voice-consent" hidden>
+                <p>Before starting: your browser may send audio to its speech provider for transcription. Start only if you’re comfortable with that.</p>
+                <div>
+                  <button class="small-action" id="voice-start" type="button">Start dictation</button>
+                  <button class="text-button" id="voice-cancel" type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
             <div class="card-footer">
               <span class="save-hint" id="save-hint">Only you can see this.</span>
               <button class="save-button" id="save-button" type="button">
@@ -47,7 +74,7 @@
           <aside class="history-panel" aria-labelledby="history-heading">
             <div class="history-heading">
               <div>
-                <p class="section-label">YOUR SPACE</p>
+                <p class="section-label" id="history-kicker">YOUR SPACE</p>
                 <h2 id="history-heading">Past reflections</h2>
               </div>
               <div class="history-actions">
@@ -62,6 +89,28 @@
             </label>
             <div class="entry-list" id="entry-list"></div>
             <p class="empty-history" id="empty-history">Your reflections will find a home here.</p>
+            <button class="sample-button" id="sample-button" type="button">Preview a sample week</button>
+
+            <section class="week-card" aria-labelledby="week-heading">
+              <div class="week-card-heading">
+                <span class="week-icon" aria-hidden="true">↗</span>
+                <div>
+                  <p class="section-label">A LOOK BACK</p>
+                  <h3 id="week-heading">Threads in your week</h3>
+                </div>
+              </div>
+              <p class="week-summary" id="week-summary"></p>
+              <div class="theme-list" id="theme-list"></div>
+              <p class="week-disclosure" id="week-disclosure">Simple word matches, calculated in this browser—not advice or a diagnosis.</p>
+            </section>
+
+            <section class="privacy-card" aria-labelledby="privacy-heading">
+              <p class="section-label">YOUR WRITING STAYS YOURS</p>
+              <h3 id="privacy-heading">No account. No server.</h3>
+              <p>Entries stay in this browser. They aren’t encrypted, so use a device you trust. Export a copy or clear everything whenever you want.</p>
+              <button class="export-button" id="export-data" type="button" disabled>Export my reflections</button>
+              <p class="export-disclosure">Export downloads an unencrypted JSON file to your device.</p>
+            </section>
           </aside>
         </div>
       </main>
