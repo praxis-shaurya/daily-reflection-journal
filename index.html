@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>Stillpoint — A little space to reflect</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Stillpoint home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>stillpoint</span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Private by default</span>
+      </header>
+
+      <main>
+        <section class="welcome">
+          <p class="eyebrow" id="today-label"></p>
+          <h1>A little space<br>to <em>hear yourself.</em></h1>
+          <p class="welcome-copy">One good question. A few honest words. That's enough.</p>
+        </section>
+
+        <div class="workspace">
+          <section class="reflection-card" aria-labelledby="question">
+            <div class="card-topline">
+              <span class="section-label"><span class="sun-icon" aria-hidden="true">✳</span> TODAY'S REFLECTION</span>
+              <span class="time-estimate">2 min</span>
+            </div>
+            <h2 id="question"></h2>
+            <label class="sr-only" for="answer">Your reflection</label>
+            <textarea id="answer" placeholder="Take your time. This is just for you..." maxlength="5000"></textarea>
+            <div class="card-footer">
+              <span class="save-hint" id="save-hint">Only you can see this.</span>
+              <button class="save-button" id="save-button" type="button">
+                <span id="save-label">Save reflection</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </section>
+
+          <aside class="history-panel" aria-labelledby="history-heading">
+            <div class="history-heading">
+              <div>
+                <p class="section-label">YOUR SPACE</p>
+                <h2 id="history-heading">Past reflections</h2>
+              </div>
+              <div class="history-actions">
+                <button class="today-button" id="back-to-today" type="button" hidden>Today</button>
+                <span class="entry-count" id="entry-count">0</span>
+              </div>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search reflections</span>
+              <input id="search" type="search" placeholder="Find a thought...">
+            </label>
+            <div class="entry-list" id="entry-list"></div>
+            <p class="empty-history" id="empty-history">Your reflections will find a home here.</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Made for the moments between everything.</span>
+        <span>Saved in this browser · <button id="clear-data" type="button">Clear my data</button></span>
+      </footer>
+    </div>
+  </body>
+</html>
